@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>GETWAY AUTO CAR SERVICE & TIRE LLC</title>
+<style>
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, Arial, sans-serif; }
+  body { margin: 0; padding: 0; background: #f1f5f9; color: #0f172a; }
+  header { background: #1f4e78; color: #fff; padding: 16px; text-align: center; }
+  header h1 { margin: 0 0 4px 0; font-size: 1.3rem; }
+  header p { margin: 0 0 10px 0; font-size: 0.85rem; }
+  .lang-btn { background: #fff; color: #1f4e78; border: none; padding: 7px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; margin: 0 4px; font-size: 0.9rem; }
+  .tabs { display: flex; max-width: 850px; margin: 15px auto 0; padding: 0 10px; gap: 5px; }
+  .tab-btn { flex: 1; padding: 12px 6px; border: none; border-radius: 8px 8px 0 0; background: #cbd5e1; color: #1f4e78; font-weight: bold; cursor: pointer; font-size: 0.88rem; }
+  .tab-btn.active { background: #fff; }
+  .container { max-width: 850px; margin: 0 auto 30px; padding: 0 10px; }
+  .card { background: #fff; padding: 18px; border-radius: 0 0 10px 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: none; }
+  .card.active { display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+  .col { flex: 1; min-width: 210px; }
+  label { display: block; font-weight: bold; margin-bottom: 4px; font-size: 0.88rem; }
+  input, textarea, select { width: 100%; padding: 10px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 1rem; background: #fff; }
+  .calc-box { background: #eff6ff; border: 1px solid #93c5fd; padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 0.9rem; color: #1e3a8a; line-height: 1.5; }
+  .policy { background: #fffbeb; border: 1px solid #f59e0b; padding: 12px; border-radius: 6px; margin: 14px 0; font-size: 0.85rem; line-height: 1.5; }
+  .policy ul { margin: 5px 0; padding-inline-start: 20px; }
+  .chk { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: bold; color: #92400e; }
+  .chk input { width: 22px; height: 22px; flex-shrink: 0; }
+  .sig-wrap { border: 2px solid #1f4e78; border-radius: 6px; background: #fff; margin-top: 5px; overflow: hidden; }
+  canvas { width: 100%; height: 160px; display: block; touch-action: none; -ms-touch-action: none; background: #ffffff; cursor: crosshair; }
+  .sig-bar { background: #e2e8f0; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #475569; }
+  .btn-clr { background: #475569; color: #fff; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+  .btn-main { width: 100%; padding: 15px; background: #1f4e78; color: #fff; border: none; border-radius: 6px; font-size: 1.05rem; font-weight: bold; cursor: pointer; margin-top: 12px; }
+  .btn-green { background: #00a86b; }
+  .btn-orange { background: #d97706; }
+  .log-box { background: #fff; padding: 16px; border-radius: 10px; margin-top: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .log-item { border: 1px solid #cbd5e1; border-inline-start: 4px solid #1f4e78; padding: 10px; border-radius: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.88rem; }
+  .btn-sm { padding: 7px 12px; border: none; border-radius: 4px; color: #fff; font-weight: bold; cursor: pointer; }
+  #printArea { display: none; }
+  @media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea { display: block !important; position: absolute; left: 0; top: 0; width: 100%; padding: 15px; background: #fff; }
+  }
+</style>
+</head>
+<body dir="ltr">
+
+<header>
+  <h1>GETWAY AUTO CAR SERVICE & TIRE LLC</h1>
+  <p>1541 Walcutt Rd, Columbus, OH 43228 | (614) 742-7037</p>
+  <div>
+    <button type="button" class="lang-btn" onclick="setLanguage('en')">English</button>
+    <button type="button" class="lang-btn" onclick="setLanguage('ar')">العربية</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <button type="button" class="tab-btn active" id="t1" onclick="switchTab(1)">1. Check-In</button>
+  <button type="button" class="tab-btn" id="t2" onclick="switchTab(2)">2. Repair Approval</button>
+  <button type="button" class="tab-btn" id="t3" onclick="switchTab(3)">3. Parts Deposit (50%)</button>
+</div>
+
+<div class="container">
+  <!-- TAB 1 -->
+  <div id="tab1" class="card active">
+    <h3 id="h1">Customer & Vehicle Check-In</h3>
+    <div class="row">
+      <div class="col"><label id="l_name1">Customer Name *</label><input type="text" id="ci_name"></div>
+      <div class="col"><label id="l_phone1">Phone Number *</label><input type="tel" id="ci_phone"></div>
+    </div>
+    <div class="row">
+      <div class="col"><label id="l_veh1">Vehicle (Year, Make, Model) *</label><input type="text" id="ci_veh"></div>
+      <div class="col"><label id="l_vin1">VIN (17 Characters)</label><input type="text" id="ci_vin" maxlength="17"></div>
+    </div>
+    <div class="row">
+      <div class="col"><label id="l_ins1">Insurance & Claim #</label><input type="text" id="ci_ins"></div>
+      <div class="col"><label id="l_mile1">Mileage / Plate #</label><input type="text" id="ci_mile"></div>
+    </div>
+    <div class="row">
+      <div class="col"><label id="l_note1">Problem Description / Condition *</label><textarea id="ci_note" rows="2"></textarea></div>
+    </div>
+    <div class="policy">
+      <strong id="p_hdr1">Shop Policies (Ohio Law):</strong>
+      <ul id="p_ul1">
+        <li>Diagnostic / Teardown Fee: <strong>$150.00/hr</strong> + 8% Tax (credited if repair is approved).</li>
+        <li>Payment: <strong>Cash = $0 fee</strong>. A <strong>4% fee</strong> applies to ALL non-cash payments (Cards, Zelle, Checks).</li>
+        <li>Storage / Parking Fee: <strong>$60.00/day</strong> after <strong>1 business day (24 hrs)</strong> from completion notice.</li>
+        <li>Warranty: <strong>30-day</strong> labor warranty.</li>
+      </ul>
+      <div class="chk"><input type="checkbox" id="ci_chk"> <span id="c_txt1">I agree to all Shop Policies above.</span></div>
+    </div>
+    <label id="s_lbl1">Customer Signature (Sign with finger/pen below) *</label>
+    <div class="sig-wrap">
+      <canvas id="c1" width="600" height="160"></canvas>
+      <div class="sig-bar">
+        <span id="sig_st1">Sign inside box</span>
+        <button type="button" class="btn-clr" onclick="clearSig(1)">Clear / مسح</button>
+      </div>
+    </div>
+    <button type="button" class="btn-main" id="b_sub1" onclick="submitForm1()">Submit Check-In & Print</button>
+  </div>
+
+  <!-- TAB 2 -->
+  <div id="tab2" class="card">
+    <h3 id="h2">Repair Estimate Authorization</h3>
+    <div class="row">
+      <div class="col"><label id="l_name2">Customer Name *</label><input type="text" id="ap_name"></div>
+      <div class="col"><label id="l_est2">Estimate / Invoice # *</label><input type="text" id="ap_est"></div>
+    </div>
+    <div class="row">
+      <div class="col"><label id="l_veh2">Vehicle *</label><input type="text" id="ap_veh"></div>
+      <div class="col"><label id="l_sub2">Subtotal Before Tax ($) *</label><input type="number" step="0.01" id="ap_sub" oninput="calcApprovalTax()"></div>
+      <div class="col">
+        <label id="l_pay2">Payment Method</label>
+        <select id="ap_method" onchange="calcApprovalTax()">
+          <option value="Cash ($0 Fee)">Cash ($0 Fee)</option>
+          <option value="Card / Zelle / Check (+4% Fee)">Card / Zelle / Check (+4% Fee)</option>
+        </select>
+      </div>
+    </div>
+    <div class="calc-box" id="ap_calc_box">Subtotal: $0.00 | Ohio Tax (8%): $0.00 | Total w/ Tax: $0.00 | Fee (4%): $0.00 | Final Total: $0.00</div>
+
+    <div class="policy">
+      <strong id="p_hdr2">Repair Authorization Terms:</strong>
+      <ul id="p_ul2">
+        <li>I authorize GETWAY AUTO CAR SERVICE to perform repairs & test drives (10% variance rule).</li>
+        <li>20% restocking fee on canceled special-order parts. <strong>Cash = $0 fee; 4% fee</strong> on all non-cash payments.</li>
+        <li>Storage Fee: <strong>$60.00/day</strong> after <strong>1 business day</strong>. Labor Warranty: <strong>30 days</strong>.</li>
+      </ul>
+      <div class="chk"><input type="checkbox" id="ap_chk"> <span id="c_txt2">I authorize the repairs and agree to these terms.</span></div>
+    </div>
+    <label id="s_lbl2">Customer Signature (Sign with finger/pen below) *</label>
+    <div class="sig-wrap">
+      <canvas id="c2" width="600" height="160"></canvas>
+      <div class="sig-bar">
+        <span id="sig_st2">Sign inside box</span>
+        <button type="button" class="btn-clr" onclick="clearSig(2)">Clear / مسح</button>
+      </div>
+    </div>
+    <button type="button" class="btn-main btn-green" id="b_sub2" onclick="submitForm2()">Approve Repair & Print</button>
+  </div>
+
+  <!-- TAB 3 -->
+  <div id="tab3" class="card">
+    <h3 id="h3">Parts Order & 50% Deposit (Vehicle Not Left)</h3>
+    <div class="row">
+      <div class="col"><label id="l_name3">Customer Name *</label><input type="text" id="dp_name"></div>
+      <div class="col"><label id="l_phone3">Phone Number *</label><input type="tel" id="dp_phone"></div>
+    </div>
+    <div class="row">
+      <div class="col"><label id="l_veh3">Vehicle *</label><input type="text" id="dp_veh"></div>
+      <div class="col"><label id="l_vin3">VIN (17 Characters) *</label><input type="text" id="dp_vin" maxlength="17"></div>
+    </div>
+    <div class="row">
+      <div class="col"><label id="l_parts3">Ordered Parts *</label><input type="text" id="dp_parts"></div>
+    </div>
+    <div class="row">
+      <div class="col"><label id="l_sub3">Parts Price Before Tax ($) *</label><input type="number" step="0.01" id="dp_sub" oninput="updateCalc(true)"></div>
+      <div class="col"><label id="l_paid3">Deposit Paid (Min 50% w/ Tax) ($) *</label><input type="number" step="0.01" id="dp_paid" oninput="updateCalc(false)"></div>
+      <div class="col">
+        <label id="l_pay3">Payment Method *</label>
+        <select id="dp_method" onchange="updateCalc(false)">
+          <option value="Cash ($0 Fee)">Cash ($0 Fee)</option>
+          <option value="Card / Zelle / Check (+4% Fee)">Card / Zelle / Check (+4% Fee)</option>
+        </select>
+      </div>
+    </div>
+    <div class="calc-box" id="dp_calc_box">Price + 8% Tax: $0.00 | Min 50% Deposit: $0.00 | Charged Today (w/ Fee): $0.00 | Balance: $0.00</div>
+
+    <div class="policy">
+      <strong id="p_hdr3">Parts Deposit Terms:</strong>
+      <ul id="p_ul3">
+        <li>Minimum <strong>50% deposit</strong> (including 8% tax) required before ordering parts without vehicle.</li>
+        <li>Customer must bring vehicle within <strong>3 business days</strong> of arrival (20% cancellation/restocking fee).</li>
+        <li><strong>Cash = $0 fee; 4% fee</strong> on all non-cash payments. <strong>30-day</strong> labor warranty.</li>
+      </ul>
+      <div class="chk"><input type="checkbox" id="dp_chk"> <span id="c_txt3">I agree to the 50% Deposit & 3-Business-Day drop-off terms.</span></div>
+    </div>
+    <label id="s_lbl3">Customer Signature (Sign with finger/pen below) *</label>
+    <div class="sig-wrap">
+      <canvas id="c3" width="600" height="160"></canvas>
+      <div class="sig-bar">
+        <span id="sig_st3">Sign inside box</span>
+        <button type="button" class="btn-clr" onclick="clearSig(3)">Clear / مسح</button>
+      </div>
+    </div>
+    <button type="button" class="btn-main btn-orange" id="b_sub3" onclick="submitForm3()">Confirm Deposit & Print</button>
+  </div>
+
+  <!-- SAVED LOGS -->
+  <div class="log-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong id="logTitle">Saved Shop Records</strong>
+      <div>
+        <button type="button" class="btn-sm" style="background:#107c41;" onclick="exportCSV()">Excel (.CSV)</button>
+        <button type="button" class="btn-sm" style="background:#dc2626;" onclick="clearAll()">Clear</button>
+      </div>
+    </div>
+    <div id="logList"></div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+  var SHOP_EMAIL = "getway.service@gmail.com";
+  var TAX_RATE = 0.08;
+  var sigState = { 1: false, 2: false, 3: false };
+  var currentLang = "en";
+
+  function bindCanvas(num) {
+    var canvas = document.getElementById("c" + num);
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#000000";
+    var drawing = false;
+
+    function getPos(e) {
+      var r = canvas.getBoundingClientRect();
+      var cx = (e.touches && e.touches.length > 0) ? e.touches[0].clientX : e.clientX;
+      var cy = (e.touches && e.touches.length > 0) ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (cx - r.left) * (canvas.width / r.width),
+        y: (cy - r.top) * (canvas.height / r.height)
+      };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      sigState[num] = true;
+      document.getElementById("sig_st" + num).innerText = currentLang === "ar" ? "تم التوقيع ✓" : "Signed ✓";
+      var p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      var p = getPos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+
+    function endDraw(e) {
+      if (e) e.preventDefault();
+      drawing = false;
+    }
+
+    canvas.addEventListener("mousedown", startDraw);
+    canvas.addEventListener("mousemove", moveDraw);
+    canvas.addEventListener("mouseup", endDraw);
+    canvas.addEventListener("mouseleave", endDraw);
+
+    canvas.addEventListener("touchstart", startDraw, { passive: false });
+    canvas.addEventListener("touchmove", moveDraw, { passive: false });
+    canvas.addEventListener("touchend", endDraw, { passive: false });
+  }
+
+  bindCanvas(1);
+  bindCanvas(2);
+  bindCanvas(3);
+
+  function clearSig(num) {
+    var canvas = document.getElementById("c" + num);
+    var ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    sigState[num] = false;
+    document.getElementById("sig_st" + num).innerText = currentLang === "ar" ? "وقّع داخل المربع" : "Sign inside box";
+  }
+
+  function switchTab(num) {
+    for (var i = 1; i <= 3; i++) {
+      document.getElementById("tab" + i).classList.remove("active");
+      document.getElementById("t" + i).classList.remove("active");
+    }
+    document.getElementById("tab" + num).classList.add("active");
+    document.getElementById("t" + num).classList.add("active");
+  }
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    document.body.dir = (lang === "ar") ? "rtl" : "ltr";
+    var isAr = (lang === "ar");
+    document.getElementById("t1").innerText = isAr ? "1. تسجيل الدخول" : "1. Check-In";
+    document.getElementById("t2").innerText = isAr ? "2. الموافقة على التصليح" : "2. Repair Approval";
+    document.getElementById("t3").innerText = isAr ? "3. طلب قطعة وديبوزت 50%" : "3. Parts Deposit (50%)";
+    document.getElementById("h1").innerText = isAr ? "تسجيل دخول الكاستمر واستلام السيارة" : "Customer & Vehicle Check-In";
+    document.getElementById("h2").innerText = isAr ? "الموافقة على تقدير التصليح (شامل ضريبة 8%)" : "Repair Estimate Authorization";
+    document.getElementById("h3").innerText = isAr ? "طلب قطعة ودفع ديبوزت 50% (بدون ترك السيارة)" : "Parts Order & 50% Deposit (Vehicle Not Left)";
+    document.getElementById("l_name1").innerText = isAr ? "اسم الكاستمر *" : "Customer Name *";
+    document.getElementById("l_phone1").innerText = isAr ? "رقم الهاتف *" : "Phone Number *";
+    document.getElementById("l_veh1").innerText = isAr ? "نوع وموديل السيارة *" : "Vehicle (Year, Make, Model) *";
+    document.getElementById("l_vin1").innerText = isAr ? "رقم الشاصي (VIN)" : "VIN (17 Characters)";
+    document.getElementById("l_ins1").innerText = isAr ? "شركة التأمين ورقم المطالبة" : "Insurance & Claim #";
+    document.getElementById("l_mile1").innerText = isAr ? "عداد المسافات / رقم اللوحة" : "Mileage / Plate #";
+    document.getElementById("l_note1").innerText = isAr ? "وصف العطل وحالة السيارة *" : "Problem Description / Condition *";
+    document.getElementById("c_txt1").innerText = isAr ? "أوافق على جميع قوانين الورشة (فحص 150$/ساعة + ضريبة 8%، عمولة 4% لغير الكاش، باركنك 60$/يوم بعد يوم واحد، وضمان 30 يوماً)." : "I agree to all Shop Policies above.";
+    document.getElementById("s_lbl1").innerText = isAr ? "توقيع الكاستمر (وقّع بإصبعك في المربع) *" : "Customer Signature (Sign with finger/pen below) *";
+    document.getElementById("b_sub1").innerText = isAr ? "حفظ التسجيل وطباعة الإيصال" : "Submit Check-In & Print";
+
+    document.getElementById("l_name2").innerText = isAr ? "اسم الكاستمر *" : "Customer Name *";
+    document.getElementById("l_est2").innerText = isAr ? "رقم التقدير أو الفاتورة *" : "Estimate / Invoice # *";
+    document.getElementById("l_veh2").innerText = isAr ? "السيارة *" : "Vehicle *";
+    document.getElementById("l_sub2").innerText = isAr ? "المبلغ قبل الضريبة ($) *" : "Subtotal Before Tax ($) *";
+    document.getElementById("l_pay2").innerText = isAr ? "طريقة الدفع" : "Payment Method";
+    document.getElementById("c_txt2").innerText = isAr ? "أوافق على التصليح مع ضريبة 8% وعلى شروط الدفع والباركنك (60$/يوم) وضمان الـ 30 يوماً." : "I authorize the repairs and agree to these terms.";
+    document.getElementById("s_lbl2").innerText = isAr ? "توقيع الكاستمر للموافقة *" : "Customer Signature (Sign with finger/pen below) *";
+    document.getElementById("b_sub2").innerText = isAr ? "تأكيد الموافقة وطباعة الإيصال" : "Approve Repair & Print";
+
+    document.getElementById("l_name3").innerText = isAr ? "اسم الكاستمر *" : "Customer Name *";
+    document.getElementById("l_phone3").innerText = isAr ? "رقم الهاتف *" : "Phone Number *";
+    document.getElementById("l_veh3").innerText = isAr ? "السيارة *" : "Vehicle *";
+    document.getElementById("l_vin3").innerText = isAr ? "رقم الشاصي (VIN) *" : "VIN (17 Characters) *";
+    document.getElementById("l_parts3").innerText = isAr ? "القطع المطلوبة *" : "Ordered Parts *";
+    document.getElementById("l_sub3").innerText = isAr ? "سعر القطع قبل الضريبة ($) *" : "Parts Price Before Tax ($) *";
+    document.getElementById("l_paid3").innerText = isAr ? "الديبوزت المدفوع (50% شامل الضريبة) *" : "Deposit Paid (Min 50% w/ Tax) ($) *";
+    document.getElementById("l_pay3").innerText = isAr ? "طريقة الدفع *" : "Payment Method *";
+    document.getElementById("c_txt3").innerText = isAr ? "أوافق على دفع ديبوزت 50% كحد أدنى وإحضار السيارة خلال 3 أيام عمل وعمولة 4% لغير الكاش." : "I agree to the 50% Deposit & 3-Business-Day drop-off terms.";
+    document.getElementById("s_lbl3").innerText = isAr ? "توقيع الكاستمر *" : "Customer Signature (Sign with finger/pen below) *";
+    document.getElementById("b_sub3").innerText = isAr ? "تأكيد الديبوزت وطباعة الإيصال" : "Confirm Deposit & Print";
+    document.getElementById("logTitle").innerText = isAr ? "سجل المحل والتواقيع المحفوظة" : "Saved Shop Records";
+  }
+
+  function calcApprovalTax() {
+    var sub = parseFloat(document.getElementById("ap_sub").value) || 0;
+    var tax = +(sub * TAX_RATE).toFixed(2);
+    var totalWithTax = +(sub + tax).toFixed(2);
+    var isCash = document.getElementById("ap_method").value.indexOf("Cash") === 0;
+    var fee = isCash ? 0 : +(totalWithTax * 0.04).toFixed(2);
+    var grand = +(totalWithTax + fee).toFixed(2);
+    document.getElementById("ap_calc_box").innerHTML =
+      "Subtotal: <strong>$" + sub.toFixed(2) + "</strong> | Tax (8%): <strong>$" + tax.toFixed(2) +
+      "</strong> | Total w/ Tax: <strong>$" + totalWithTax.toFixed(2) + "</strong> | Fee (4%): <strong>$" + fee.toFixed(2) +
+      "</strong> | Final Total: <strong>$" + grand.toFixed(2) + "</strong>";
+  }
+
+  function updateCalc(autoFill) {
+    var sub = parseFloat(document.getElementById("dp_sub").value) || 0;
+    var tax = +(sub * TAX_RATE).toFixed(2);
+    var totalWithTax = +(sub + tax).toFixed(2);
+    var minDep = +(totalWithTax * 0.5).toFixed(2);
+    var paidEl = document.getElementById("dp_paid");
+    if (autoFill && sub > 0) paidEl.value = minDep.toFixed(2);
+    var paid = parseFloat(paidEl.value) || 0;
+    var isCash = document.getElementById("dp_method").value.indexOf("Cash") === 0;
+    var fee = isCash ? 0 : +(paid * 0.04).toFixed(2);
+    var charged = +(paid + fee).toFixed(2);
+    var bal = Math.max(0, +(totalWithTax - paid).toFixed(2));
+    document.getElementById("dp_calc_box").innerHTML =
+      "Price + 8% Tax: <strong>$" + totalWithTax.toFixed(2) + "</strong> | Min 50% Deposit: <strong>$" + minDep.toFixed(2) +
+      "</strong> | Charged Today (w/ Fee): <strong>$" + charged.toFixed(2) + "</strong> | Balance: <strong>$" + bal.toFixed(2) + "</strong>";
+  }
+
+  function getLogs() {
+    try { return JSON.parse(localStorage.getItem("getway_kiosk_v5") || "[]"); }
+    catch (e) { return []; }
+  }
+
+  function addLog(obj) {
+    var arr = getLogs();
+    arr.unshift(obj);
+    try { localStorage.setItem("getway_kiosk_v5", JSON.stringify(arr)); } catch (e) {}
+    renderLogs();
+  }
+
+  function renderLogs() {
+    var arr = getLogs();
+    var box = document.getElementById("logList");
+    if (arr.length === 0) {
+      box.innerHTML = "<p style='color:#64748b; font-size:0.85rem;'>No records yet.</p>";
+      return;
+    }
+    var html = "";
+    for (var i = 0; i < arr.length; i++) {
+      var r = arr[i];
+      html += "<div class='log-item'><div><strong>[" + r.type + "] " + r.name + "</strong> - " + r.veh + " (" + r.time + ")<br><small>" + r.info + "</small></div>" +
+              "<button type='button' class='btn-sm' style='background:#334155;' onclick='printDoc(" + i + ")'>Print / PDF</button></div>";
+    }
+    box.innerHTML = html;
+  }
+
+  function printDoc(idx) {
+    var arr = getLogs();
+    var r = arr[idx];
+    if (!r) return;
+    document.getElementById("printArea").innerHTML =
+      "<div style='border:2px solid #1f4e78; padding:20px; max-width:700px; margin:0 auto;'>" +
+      "<h2 style='margin:0; color:#1f4e78; text-align:center;'>GETWAY AUTO CAR SERVICE & TIRE LLC</h2>" +
+      "<p style='text-align:center; margin:4px 0 12px 0;'>1541 Walcutt Rd, Columbus, OH 43228 | (614) 742-7037</p>" +
+      "<h3 style='background:#1f4e78; color:#fff; padding:6px; text-align:center;'>" + r.type + " RECEIPT</h3>" +
+      "<p><strong>Date:</strong> " + r.time + " | <strong>Customer:</strong> " + r.name + "</p>" +
+      "<p><strong>Vehicle:</strong> " + r.veh + " | <strong>Details:</strong> " + r.info + "</p>" +
+      "<p style='font-size:9pt; color:#334155;'>Shop Terms Agreed: Diagnostic/Teardown $150/hr + 8% Tax; 50% Min Deposit & 3 Business Days Drop-Off for Parts; Cash $0 Fee / 4% Fee on Non-Cash; $60/day Storage after 1 Business Day; 30-Day Labor Warranty.</p>" +
+      "<p><strong>Customer Signature:</strong></p>" +
+      "<img src='" + r.sig + "' style='border:1px solid #94a3b8; max-height:90px;' />" +
+      "</div>";
+    window.print();
+  }
+
+  function sendMailBackground(subj, msg) {
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", "https://formsubmit.co/ajax/" + SHOP_EMAIL, true);
+      xhr.setRequestHeader("Content-Type", "application/json");
+      xhr.setRequestHeader("Accept", "application/json");
+      xhr.send(JSON.stringify({ _subject: subj, message: msg, _captcha: "false" }));
+    } catch (e) {}
+  }
+
+  function submitForm1() {
+    var name = document.getElementById("ci_name").value.trim();
+    var phone = document.getElementById("ci_phone").value.trim();
+    var veh = document.getElementById("ci_veh").value.trim();
+    var note = document.getElementById("ci_note").value.trim();
+    var chk = document.getElementById("ci_chk").checked;
+    if (!name || !phone || !veh || !note) { alert("Please fill all required (*) fields."); return; }
+    if (!chk) { alert("Please check the agreement box."); return; }
+    if (!sigState[1]) { alert("Please sign inside the signature box."); return; }
+
+    var vin = document.getElementById("ci_vin").value.trim();
+    var ins = document.getElementById("ci_ins").value.trim();
+    var mile = document.getElementById("ci_mile").value.trim();
+    var sig = document.getElementById("c1").toDataURL("image/png");
+    var now = new Date().toLocaleString();
+    var info = "Phone: " + phone + " | VIN: " + vin + " | Ins: " + ins + " | Miles/Plate: " + mile + " | Note: " + note;
+
+    addLog({ type: "CHECK-IN", name: name, veh: veh, time: now, info: info, sig: sig });
+    sendMailBackground("Check-In: " + name + " (" + veh + ")", info);
+    clearSig(1);
+    alert("Saved! Opening Print Receipt...");
+    printDoc(0);
+  }
+
+  function submitForm2() {
+    var name = document.getElementById("ap_name").value.trim();
+    var est = document.getElementById("ap_est").value.trim();
+    var veh = document.getElementById("ap_veh").value.trim();
+    var sub = parseFloat(document.getElementById("ap_sub").value) || 0;
+    var method = document.getElementById("ap_method").value;
+    var chk = document.getElementById("ap_chk").checked;
+    if (!name || !est || !veh || sub <= 0) { alert("Please fill all required (*) fields."); return; }
+    if (!chk) { alert("Please check the authorization box."); return; }
+    if (!sigState[2]) { alert("Please sign inside the signature box."); return; }
+
+    var tax = +(sub * TAX_RATE).toFixed(2);
+    var totalWithTax = +(sub + tax).toFixed(2);
+    var isCash = method.indexOf("Cash") === 0;
+    var fee = isCash ? 0 : +(totalWithTax * 0.04).toFixed(2);
+    var grand = +(totalWithTax + fee).toFixed(2);
+
+    var sig = document.getElementById("c2").toDataURL("image/png");
+    var now = new Date().toLocaleString();
+    var info = "Est #: " + est + " | Sub: $" + sub.toFixed(2) + " | Tax (8%): $" + tax.toFixed(2) + " | Total w/ Tax: $" + totalWithTax.toFixed(2) + " | Fee: $" + fee.toFixed(2) + " | Final: $" + grand.toFixed(2);
+
+    addLog({ type: "APPROVAL", name: name, veh: veh, time: now, info: info, sig: sig });
+    sendMailBackground("REPAIR APPROVED: " + name + " - Est #" + est, info);
+    clearSig(2);
+    alert("Approved! Opening Print Receipt...");
+    printDoc(0);
+  }
+
+  function submitForm3() {
+    var name = document.getElementById("dp_name").value.trim();
+    var phone = document.getElementById("dp_phone").value.trim();
+    var veh = document.getElementById("dp_veh").value.trim();
+    var vin = document.getElementById("dp_vin").value.trim();
+    var parts = document.getElementById("dp_parts").value.trim();
+    var sub = parseFloat(document.getElementById("dp_sub").value) || 0;
+    var paid = parseFloat(document.getElementById("dp_paid").value) || 0;
+    var method = document.getElementById("dp_method").value;
+    var chk = document.getElementById("dp_chk").checked;
+
+    var tax = +(sub * TAX_RATE).toFixed(2);
+    var totalWithTax = +(sub + tax).toFixed(2);
+    var minDep = +(totalWithTax * 0.5).toFixed(2);
+
+    if (!name || !phone || !veh || !vin || !parts || sub <= 0) { alert("Please fill all required (*) fields."); return; }
+    if (paid < minDep - 0.01) { alert("Minimum 50% deposit (including 8% tax) is $" + minDep.toFixed(2)); return; }
+    if (!chk) { alert("Please check the agreement box."); return; }
+    if (!sigState[3]) { alert("Please sign inside the signature box."); return; }
+
+    var isCash = method.indexOf("Cash") === 0;
+    var fee = isCash ? 0 : +(paid * 0.04).toFixed(2);
+    var charged = +(paid + fee).toFixed(2);
+    var bal = Math.max(0, +(totalWithTax - paid).toFixed(2));
+
+    var sig = document.getElementById("c3").toDataURL("image/png");
+    var now = new Date().toLocaleString();
+    var info = "Phone: " + phone + " | VIN: " + vin + " | Parts: " + parts + " | Price+8%Tax: $" + totalWithTax.toFixed(2) + " | Paid: $" + paid.toFixed(2) + " (+$" + fee.toFixed(2) + " fee = $" + charged.toFixed(2) + ") | Bal: $" + bal.toFixed(2);
+
+    addLog({ type: "PARTS DEPOSIT", name: name, veh: veh, time: now, info: info, sig: sig });
+    sendMailBackground("PARTS DEPOSIT: " + name + " (" + veh + ")", info);
+    clearSig(3);
+    alert("Deposit Confirmed! Opening Print Receipt...");
+    printDoc(0);
+  }
+
+  function exportCSV() {
+    var arr = getLogs();
+    if (!arr.length) { alert("No records to export."); return; }
+    var lines = ["Type,Date,Name,Vehicle,Details"];
+    for (var i = 0; i < arr.length; i++) {
+      lines.push(arr[i].type + ',"' + arr[i].time + '","' + arr[i].name + '","' + arr[i].veh + '","' + arr[i].info.replace(/"/g, '""') + '"');
+    }
+    var blob = new Blob(["﻿" + lines.join("
+")], { type: "text/csv;charset=utf-8;" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "GETWAY_Records.csv";
+    a.click();
+  }
+
+  function clearAll() {
+    if (confirm("Delete all saved records?")) {
+      localStorage.removeItem("getway_kiosk_v5");
+      renderLogs();
+    }
+  }
+
+  renderLogs();
+</script>
+</body>
+</html>
